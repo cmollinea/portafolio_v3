@@ -10,11 +10,14 @@ module.exports = {
         foreground: 'var(--foreground)',
         card: 'var(--card)',
         border: 'var(--border)',
-        muted: 'var(--muted)'
+        muted: 'var(--muted)',
+        tint: 'var(--tint)',
+        live: 'var(--live)'
       },
       fontFamily: {
-        sans: ['"Space Mono"', 'monospace'],
-        mono: ['"Space Mono"', '"JetBrains Mono"', 'monospace']
+        sans: ['Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        display: ['"Bricolage Grotesque"', 'Geist', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
       }
     }
   },

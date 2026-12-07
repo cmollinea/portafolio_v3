@@ -1,13 +1,13 @@
 {
   "en": {
     "hero": {
-      "heading": "FullStack Developer",
+      "heading": "Full-stack developer from Cuba",
       "small": "React · Next.js · TypeScript",
-      "shortDescription": "Building fast, modern web experiences with React, Next.js, and TypeScript. Currently shipping products across the US, Dominican Republic, and Cuba.",
-      "ctaButtonLabel": "Let's talk"
+      "shortDescription": "I build and ship products for small businesses in Cuba and Latin America, and take on client work.",
+      "ctaButtonLabel": "Get in touch"
     },
     "myWork": {
-      "heading": "Selected Projects",
+      "heading": "Selected work",
       "projects": [
         {
           "title": "Countinkly",

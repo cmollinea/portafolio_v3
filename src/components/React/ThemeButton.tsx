@@ -20,7 +20,9 @@ export function ThemeButton() {
     <>
       <button
         key={'dark'}
-        className=' h-7 w-7  flex items-center place-content-center border rounded-md border-neutral-500/20  bg-neutral-500/5'
+        type='button'
+        aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+        className='flex h-10 w-10 items-center place-content-center rounded-full text-muted transition-colors duration-200 hover:bg-tint hover:text-foreground'
         onClick={() =>
           setThemeState((theme) => (theme === 'dark' ? 'light' : 'dark'))
         }

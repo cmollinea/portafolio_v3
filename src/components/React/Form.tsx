@@ -45,38 +45,15 @@ function Form() {
 
       {/* Trigger button */}
       <button
+        type='button'
         onClick={() => setIsOpen(true)}
-        className='group flex items-center justify-between w-full p-3 rounded-xl border border-border bg-primary/5 hover:bg-primary/10 hover:border-primary/30 transition-all duration-150'
+        className='btn-primary'
       >
-        <div className='flex items-center gap-3'>
-          <span className='text-primary'>
-            <svg
-              xmlns='http://www.w3.org/2000/svg'
-              width='16'
-              height='16'
-              viewBox='0 0 24 24'
-              fill='none'
-              stroke='currentColor'
-              strokeWidth='2'
-              strokeLinecap='round'
-              strokeLinejoin='round'
-            >
-              <path d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z' />
-            </svg>
-          </span>
-          <div className='text-left'>
-            <p className='text-sm font-medium text-foreground leading-tight'>
-              Send a message
-            </p>
-            <p className='text-[11px] font-mono text-muted leading-tight mt-0.5'>
-              Direct message via email
-            </p>
-          </div>
-        </div>
-        <span className='text-muted group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-150 text-sm'>
-          ↗
-        </span>
+        Send a message
       </button>
+      <p className='mt-3 font-mono text-xs text-muted'>
+        Direct message via email
+      </p>
 
       {body &&
         createPortal(
@@ -103,7 +80,7 @@ function Form() {
                   {/* Header */}
                   <div className='flex items-center justify-between px-5 py-4 border-b border-border'>
                     <div className='flex items-center gap-3'>
-                      <div className='h-8 w-8 rounded-xl bg-primary/10 flex items-center justify-center text-primary'>
+                      <div className='h-8 w-8 rounded-full bg-tint flex items-center justify-center text-primary'>
                         <svg
                           xmlns='http://www.w3.org/2000/svg'
                           width='15'
@@ -123,12 +100,13 @@ function Form() {
                           Send a message
                         </p>
                         <p className='text-[11px] font-mono text-muted mt-0.5'>
-                          cympledev · carlos@email
+                          Direct message via email
                         </p>
                       </div>
                     </div>
                     <button
                       type='button'
+                      aria-label='Close'
                       onClick={() => setIsOpen(false)}
                       className='h-7 w-7 rounded-full flex items-center justify-center text-muted hover:text-foreground hover:bg-neutral-500/10 transition-all duration-150 text-xs'
                     >
@@ -140,6 +118,7 @@ function Form() {
                   <div className='p-5 flex flex-col gap-4'>
                     <div className='relative'>
                       <textarea
+                        aria-label='Your message'
                         defaultValue=''
                         required
                         rows={6}
@@ -148,9 +127,9 @@ function Form() {
                         placeholder="Hey Carlos, let's talk about..."
                         maxLength={1000}
                         onChange={(e) => setCharCount(e.target.value.length)}
-                        className='outline-none focus:ring-1 focus:ring-primary/40 border border-border focus:border-primary/40 bg-neutral-500/5 w-full px-4 py-3 transition-all duration-150 rounded-xl text-sm text-foreground placeholder:text-muted resize-none'
+                        className='outline-none focus:ring-1 focus:ring-primary/40 border border-border focus:border-primary/40 bg-tint w-full px-4 py-3 transition-all duration-150 rounded-xl text-sm text-foreground placeholder:text-muted resize-none'
                       />
-                      <span className='absolute bottom-3 right-3 text-[10px] font-mono text-muted/50'>
+                      <span className='absolute bottom-3 right-3 text-[10px] font-mono text-muted'>
                         {charCount}/1000
                       </span>
                     </div>
@@ -158,7 +137,7 @@ function Form() {
                     {/* Footer */}
                     <div className='flex items-center justify-between'>
                       <p className='text-[11px] font-mono text-muted'>
-                        I'll reply within 24h ✦
+                        I'll reply within 24h
                       </p>
                       <div className='flex items-center gap-2'>
                         <button
@@ -171,7 +150,7 @@ function Form() {
                         <button
                           type='submit'
                           disabled={isSending || charCount === 0}
-                          className='inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-primary text-white text-sm font-semibold hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed'
+                          className='inline-flex items-center gap-2 px-5 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:bg-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
                         >
                           {isSending ? (
                             <>
@@ -198,7 +177,7 @@ function Form() {
                               Sending...
                             </>
                           ) : (
-                            'Send ↗'
+                            'Send message'
                           )}
                         </button>
                       </div>

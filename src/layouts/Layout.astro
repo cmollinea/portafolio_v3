@@ -1,7 +1,6 @@
 ---
 import Meta from '../components/Meta.astro';
 import OpenGraphFacebook from '../components/OpenGraphFacebook.astro';
-import { LoadingScreen } from '../components/React/LoadingScreen';
 import TwitterCard from '../components/TwitterCard.astro';
 
 interface Props {
@@ -12,10 +11,7 @@ const { title } = Astro.props;
 ---
 
 <!doctype html>
-<html
-  lang='en'
-  class='scroll-smooth bg-background text-foreground antialiased'
->
+<html lang='en' class='scroll-smooth antialiased'>
   <head>
     <title>{title}</title>
     <Meta />
@@ -29,15 +25,65 @@ const { title } = Astro.props;
     <link rel='preconnect' href='https://fonts.googleapis.com' />
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
     <link
-      href='https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap'
+      href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap'
       rel='stylesheet'
     />
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const stored =
+          typeof localStorage !== 'undefined' && localStorage.getItem('theme');
+        const theme =
+          stored ||
+          (window.matchMedia('(prefers-color-scheme: dark)').matches
+            ? 'dark'
+            : 'light');
+        root.classList[theme === 'dark' ? 'add' : 'remove']('dark');
+        // Lets the stylesheet hide content that is about to be revealed on
+        // scroll only when a script is there to reveal it.
+        root.classList.add('js');
+
+        if (typeof localStorage !== 'undefined') {
+          new MutationObserver(() => {
+            localStorage.setItem(
+              'theme',
+              root.classList.contains('dark') ? 'dark' : 'light'
+            );
+          }).observe(root, { attributes: true, attributeFilter: ['class'] });
+        }
+      })();
+    </script>
   </head>
 
-  <LoadingScreen client:load />
-
   <body>
+    <a href='#work' class='skip-link'>Skip to work</a>
     <slot />
+
+    <script is:inline>
+      (() => {
+        const items = document.querySelectorAll('[data-reveal]');
+        const show = (el) => el.classList.add('is-visible');
+        if (
+          !('IntersectionObserver' in window) ||
+          window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        ) {
+          items.forEach(show);
+          return;
+        }
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              show(entry.target);
+              observer.unobserve(entry.target);
+            });
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.08 }
+        );
+        items.forEach((el) => observer.observe(el));
+      })();
+    </script>
   </body>
 </html>
 
@@ -46,67 +92,130 @@ const { title } = Astro.props;
   @tailwind utilities;
 
   :root {
-    --background: #fafafa;
-    --primary: #6366f1;
-    --foreground: #09090b;
+    --background: #f3f3f1;
+    --foreground: #0e0e10;
     --card: #ffffff;
-    --border: rgba(0, 0, 0, 0.08);
-    --muted: #71717a;
-    --dot-color: rgba(0, 0, 0, 0.055);
+    --muted: #5d5e66;
+    --border: rgba(14, 14, 16, 0.12);
+    --tint: rgba(14, 14, 16, 0.045);
+    --primary: #2b3fe0;
+    --live: #0f8a4f;
+    --dot-color: transparent;
+    color-scheme: light;
   }
 
   .dark {
-    --background: #09090b;
-    --primary: #818cf8;
-    --foreground: #fafafa;
-    --card: #111113;
-    --border: rgba(255, 255, 255, 0.07);
-    --muted: #52525b;
-    --dot-color: rgba(255, 255, 255, 0.04);
+    --background: #0b0b0d;
+    --foreground: #ededea;
+    --card: #141417;
+    --muted: #9c9ca6;
+    --border: rgba(237, 237, 234, 0.13);
+    --tint: rgba(237, 237, 234, 0.06);
+    --primary: #8c9bff;
+    --live: #4fd08a;
+    color-scheme: dark;
   }
 
   html {
-    font-family: 'Space Mono', monospace;
+    font-family: Geist, ui-sans-serif, system-ui, sans-serif;
     background-color: var(--background);
-    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
-    background-size: 22px 22px;
+    color: var(--foreground);
+    scroll-padding-top: 5rem;
   }
 
   body {
-    overflow: hidden;
-    overflow-x: hidden;
+    font-size: 1rem;
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: var(--primary);
+    color: var(--background);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
   @layer base {
-    .bento-container {
-      @apply border rounded-2xl border-border p-6 md:p-8 bg-card;
+    /* Page frame shared by every section. */
+    .shell {
+      @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+    }
+    .display {
+      font-family: 'Bricolage Grotesque', Geist, ui-sans-serif, system-ui,
+        sans-serif;
+      font-variation-settings: 'opsz' 96;
+      letter-spacing: -0.028em;
+      line-height: 1.02;
+    }
+    .section-title {
+      @apply display text-[2rem] font-semibold sm:text-[2.75rem];
     }
     .section-label {
-      @apply text-[10px] font-semibold uppercase tracking-[0.15em] text-muted font-mono;
+      @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted;
+    }
+    .btn {
+      @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors duration-200;
+    }
+    .btn-primary {
+      @apply btn bg-foreground text-background hover:bg-primary;
+    }
+    .btn-quiet {
+      @apply btn border border-border text-foreground hover:border-foreground;
+    }
+    /* Kept for the older components that still use it. */
+    .bento-container {
+      @apply rounded-2xl border border-border bg-card p-6 md:p-8;
+    }
+  }
+
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.6rem 1rem;
+    border-radius: 999px;
+    background: var(--foreground);
+    color: var(--background);
+    font-size: 0.875rem;
+  }
+  .skip-link:focus {
+    top: 1rem;
+  }
+
+  /* Reveal on scroll: hidden only when a script will show it again. */
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto !important;
+    }
+    .js [data-reveal] {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
     }
   }
 </style>
-
-<script is:inline>
-  const getThemePreference = () => {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-      return localStorage.getItem('theme');
-    }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches
-      ? 'dark'
-      : 'light';
-  };
-  const isDark = getThemePreference() === 'dark';
-  document.documentElement.classList[isDark ? 'add' : 'remove']('dark');
-
-  if (typeof localStorage !== 'undefined') {
-    const observer = new MutationObserver(() => {
-      const isDark = document.documentElement.classList.contains('dark');
-      localStorage.setItem('theme', isDark ? 'dark' : 'light');
-    });
-    observer.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ['class']
-    });
-  }
-</script>

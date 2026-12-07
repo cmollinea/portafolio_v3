@@ -1,7 +1,41 @@
 ---
-import { ExperienceAccordion } from './React/ExperienceAccordion';
+import { jobs } from '../constants/experience';
 ---
 
-<div class='col-span-12'>
-  <ExperienceAccordion client:load />
-</div>
+<section id='experience' class='col-span-full'>
+  <div class='shell'>
+    <h2 class='section-title pb-8 sm:pb-10'>Experience</h2>
+
+    <ol>
+      {
+        jobs.map((job) => (
+          <li
+            data-reveal
+            class='grid grid-cols-1 gap-x-14 gap-y-4 border-t border-border py-9 lg:grid-cols-12'
+          >
+            <div class='lg:col-span-4'>
+              <h3 class='font-display text-2xl font-semibold tracking-tight'>
+                {job.company}
+              </h3>
+              <p class='mt-1 text-[15px]'>{job.role}</p>
+              <p class='mt-3 font-mono text-xs text-muted'>
+                {job.period} · {job.location}
+              </p>
+            </div>
+            <ul class='max-w-[40rem] space-y-3 text-[15px] leading-relaxed text-muted lg:col-span-8'>
+              {job.highlights.map((highlight) => (
+                <li class='relative pl-5'>
+                  <span
+                    aria-hidden='true'
+                    class='absolute left-0 top-[0.7em] h-px w-2.5 bg-muted'
+                  />
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>

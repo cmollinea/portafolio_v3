@@ -1,77 +1,76 @@
 ---
+import { Image } from 'astro:assets';
 import content from '../constants/content.json';
+import { featuredProjects, secondaryProjects } from '../constants/projects';
+import { myProjects } from '../constants';
 import { ProjectsList } from './React/ProjectsList';
-import kilahUi from '../assets/images/kilahUI.png';
-import { AnimatedContainer } from './React/AnimatedContainer';
+import ProjectPlate from './ProjectPlate.astro';
+import ProjectFacts from './ProjectFacts.astro';
+
+const liveCount = featuredProjects.filter((p) => p.status === 'Live').length;
 ---
 
-<!-- KilahUI Featured -->
-<AnimatedContainer className='col-span-12 lg:col-span-6 relative overflow-hidden' client:load>
-  <a target='_blank' href='https://countinkly.vercel.app/T8mkHeMRvh?source=Portfolio' class='group block h-full'>
-    <div class='bento-container overflow-hidden relative p-0 h-52 md:h-64'>
-      <img
-        src={kilahUi.src}
-        alt='KilahUI'
-        class='w-full h-full absolute inset-0 object-cover group-hover:scale-105 transition-transform duration-700 ease-out'
-      />
-      <div class='absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent'></div>
-      <div class='absolute inset-0 bg-gradient-to-r from-black/20 to-transparent'></div>
-      <div class='absolute bottom-6 left-6 right-6 flex items-end justify-between'>
-        <div>
-          <p class='text-white font-bold text-lg leading-tight'>KilahUI</p>
-          <p class='text-white/50 text-xs mt-1 font-mono'>Component library</p>
-          <p class='text-white/30 text-[11px] font-mono'>kilahui.vercel.app</p>
-        </div>
-        <span
-          class='text-white/60 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 text-lg'
-        >
-          ↗
-        </span>
-      </div>
-    </div>
-  </a>
-</AnimatedContainer>
-
-<!-- Katarogu Featured -->
-<AnimatedContainer className='col-span-12 lg:col-span-6 relative overflow-hidden' client:load>
-  <a target='_blank' href='https://countinkly.vercel.app/x-8neKRf87?source=Portfolio' class='group block h-full'>
-    <div
-      class='bento-container overflow-hidden relative p-0 h-52 md:h-64 bg-[#0d0d0f]'
-      style='background-image: radial-gradient(ellipse at 60% 40%, rgba(99,102,241,0.12) 0%, transparent 70%);'
+<section id='work' class='col-span-full'>
+  <div class='shell'>
+    <header
+      class='flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pb-8 sm:pb-10'
     >
-      <img
-        src='/katarogu-high-resolution-logo.png'
-        alt='Katarogu'
-        class='absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out'
-      />
-      <div class='absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent'></div>
-      <div class='absolute bottom-6 left-6 right-6 flex items-end justify-between'>
-        <div>
-          <p class='text-white font-bold text-lg leading-tight'>Katarogu</p>
-          <p class='text-white/50 text-xs mt-1 font-mono'>Google Sheets → digital menus</p>
-          <p class='text-white/30 text-[11px] font-mono'>katarogu.vercel.app</p>
-        </div>
-        <span
-          class='text-white/60 group-hover:text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 text-lg'
-        >
-          ↗
-        </span>
+      <h2 class='section-title'>{content.en.myWork.heading}</h2>
+      <p class='section-label pb-1.5'>
+        {featuredProjects.length} projects · {liveCount} live
+      </p>
+    </header>
+
+    {
+      featuredProjects.map((project, index) => (
+        <ProjectPlate
+          project={project}
+          index={index}
+          flip={index % 2 === 1}
+          eager={index === 0}
+        />
+      ))
+    }
+
+    <div class='border-t border-border pt-12 sm:pt-16'>
+      <h3 class='section-label'>Also</h3>
+      <div class='mt-6 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2'>
+        {
+          secondaryProjects.map((project) => (
+            <article data-reveal class='small-plate'>
+              <div class='overflow-hidden rounded-xl border border-border bg-card'>
+                {project.image && (
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt ?? project.name}
+                    class='aspect-[1200/630] h-auto w-full object-cover'
+                  />
+                )}
+              </div>
+              <h4 class='display mt-6 text-[1.75rem] font-semibold'>
+                {project.name}
+              </h4>
+              <p class='mb-5 mt-2 max-w-[30rem] text-muted'>{project.summary}</p>
+              <ProjectFacts project={project} />
+            </article>
+          ))
+        }
       </div>
     </div>
-  </a>
-</AnimatedContainer>
 
-<!-- Project List -->
-<AnimatedContainer className='col-span-12' client:load>
-  <div class='bento-container' id='work'>
-    <div class='flex items-center justify-between mb-5'>
-      <p class='section-label'>{content.en.myWork.heading}</p>
-      <span class='text-[11px] font-mono text-muted'
-        >{content.en.myWork.projects.length} projects</span
-      >
+    <div class='mt-16 border-t border-border pt-12 sm:mt-20 sm:pt-16'>
+      <div class='grid grid-cols-1 gap-x-14 gap-y-6 lg:grid-cols-12'>
+        <div class='lg:col-span-4'>
+          <h3 class='display text-[1.75rem] font-semibold'>Earlier work</h3>
+          <p class='mt-3 max-w-xs text-sm text-muted'>
+            {myProjects.length} older projects and freelance sites. Select one
+            to see what it was and where the code lives.
+          </p>
+        </div>
+        <div class='lg:col-span-8'>
+          <ProjectsList client:load />
+        </div>
+      </div>
     </div>
-    <ProjectsList client:only='react' />
   </div>
-</AnimatedContainer>
-
-
+</section>

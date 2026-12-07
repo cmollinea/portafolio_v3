@@ -1,0 +1,97 @@
+---
+import type { Project } from '../constants/projects';
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const isLive = project.status === 'Live';
+---
+
+<dl class='facts font-mono text-[12.5px] leading-relaxed'>
+  <div>
+    <dt>Type</dt>
+    <dd>{project.kind}</dd>
+  </div>
+  {
+    project.role && (
+      <div>
+        <dt>Role</dt>
+        <dd>{project.role}</dd>
+      </div>
+    )
+  }
+  <div>
+    <dt>Stack</dt>
+    <dd>
+      {
+        project.stack.map((item, i) => (
+          <>
+            <span class='whitespace-nowrap'>
+              {item}
+              {i < project.stack.length - 1 && <span class='text-muted'> ·</span>}
+            </span>{' '}
+          </>
+        ))
+      }
+    </dd>
+  </div>
+  <div>
+    <dt>Status</dt>
+    <dd class='flex items-center gap-2'>
+      <span
+        aria-hidden='true'
+        class:list={[
+          'h-1.5 w-1.5 shrink-0 rounded-full',
+          isLive ? 'bg-live' : 'border border-muted'
+        ]}></span>
+      {project.status}
+    </dd>
+  </div>
+  {
+    project.year && (
+      <div>
+        <dt>Year</dt>
+        <dd>{project.year}</dd>
+      </div>
+    )
+  }
+  {
+    project.link && (
+      <div>
+        <dt>Link</dt>
+        <dd>
+          <a
+            href={project.link.href}
+            target='_blank'
+            rel='noopener noreferrer'
+            class='text-primary underline decoration-transparent underline-offset-4 transition-colors duration-200 hover:decoration-current'
+          >
+            {project.link.label} <span aria-hidden='true'>↗</span>
+          </a>
+        </dd>
+      </div>
+    )
+  }
+</dl>
+
+<style>
+  .facts > div {
+    display: grid;
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.6rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .facts > div:last-child {
+    border-bottom: 1px solid var(--border);
+  }
+  .facts dt {
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 11px;
+    padding-top: 1px;
+  }
+</style>

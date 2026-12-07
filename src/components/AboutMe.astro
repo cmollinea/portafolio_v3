@@ -1,37 +1,53 @@
 ---
 import content from '../constants/content.json';
-import { AnimatedContainer } from './React/AnimatedContainer';
+
+const facts = [
+  { label: 'From', value: 'Cuba' },
+  { label: 'Experience', value: '2+ years' },
+  { label: 'Shipped', value: '9+ projects' },
+  { label: 'Worked with teams in', value: 'US, Dominican Republic, Cuba' },
+  { label: 'Works with', value: 'React, Next.js, TypeScript, TailwindCSS' }
+];
 ---
 
-<AnimatedContainer client:load className='col-span-12 lg:col-span-7'>
-  <div class='bento-container flex flex-col gap-6'>
-    <p class='section-label' id='about_me'>About Me</p>
+<section id='about_me' class='col-span-full'>
+  <div class='shell'>
+    <div class='grid grid-cols-1 gap-x-14 gap-y-8 border-t border-border pt-12 sm:pt-16 lg:grid-cols-12'>
+      <h2 class='section-title lg:col-span-4'>About</h2>
 
-    <article
-      class='text-sm text-muted leading-relaxed [&_p]:mt-4 [&_p:first-child]:mt-0 [&_span.font-bold]:text-foreground [&_span.font-bold]:font-semibold'
-      set:html={content.en.aboutMe.description}
-    />
+      <div class='lg:col-span-8' data-reveal>
+        <article
+          class='about-copy max-w-[40rem] text-[17px] leading-relaxed text-muted'
+          set:html={content.en.aboutMe.description}
+        />
 
-    <!-- Stat chips -->
-    <div class='flex flex-wrap gap-2 pt-2'>
-      <span
-        class='inline-flex items-center gap-1.5 text-[11px] font-mono px-3 py-1.5 rounded-full bg-primary/8 border border-primary/15 text-primary font-medium'
-      >
-        <span class='h-1 w-1 rounded-full bg-primary'></span>
-        2+ yrs experience
-      </span>
-      <span
-        class='inline-flex items-center gap-1.5 text-[11px] font-mono px-3 py-1.5 rounded-full bg-neutral-500/8 border border-border text-muted font-medium'
-      >
-        <span class='h-1 w-1 rounded-full bg-muted'></span>
-        9+ projects shipped
-      </span>
-      <span
-        class='inline-flex items-center gap-1.5 text-[11px] font-mono px-3 py-1.5 rounded-full bg-neutral-500/8 border border-border text-muted font-medium'
-      >
-        <span class='h-1 w-1 rounded-full bg-muted'></span>
-        3 countries
-      </span>
+        <dl class='mt-10 max-w-[40rem] font-mono text-[12.5px]'>
+          {
+            facts.map((fact) => (
+              <div class='grid grid-cols-1 gap-x-6 gap-y-0.5 border-t border-border py-2.5 last:border-b sm:grid-cols-[13rem_minmax(0,1fr)]'>
+                <dt class='text-[11px] uppercase tracking-[0.1em] text-muted'>
+                  {fact.label}
+                </dt>
+                <dd>{fact.value}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
     </div>
   </div>
-</AnimatedContainer>
+</section>
+
+<style>
+  .about-copy :global(p) {
+    margin-top: 1.1em;
+  }
+  .about-copy :global(p:first-child) {
+    margin-top: 0;
+  }
+  /* The stored copy marks key phrases with these classes; keep them quiet. */
+  .about-copy :global(span.font-bold) {
+    color: var(--foreground);
+    font-weight: 500;
+  }
+</style>
