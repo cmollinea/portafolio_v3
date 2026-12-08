@@ -122,7 +122,7 @@ export function ExperienceAccordion() {
                             <span className='text-primary font-mono shrink-0 mt-0.5 select-none'>
                               ›
                             </span>
-                            {h}
+                            {h.title}. {h.text}
                           </li>
                         ))}
                       </ul>

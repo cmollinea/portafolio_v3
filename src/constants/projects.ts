@@ -125,9 +125,9 @@ export const featuredProjects: Project[] = [
     monogram: 'RB',
     name: 'RistoBay',
     summary:
-      'Restaurant reservations platform with two sides. Operators manage zones, tables, service schedules and reservations; guests book a table step by step (date and time, zone, occasion, details) and can cancel. Organizations can invite members.',
+      'Restaurant reservations platform with two sides: operators manage zones, tables, service schedules and reservations, and guests book a table step by step and can cancel. An AI assistant exposed through MCP can manage the booking flow, and email notifications are automated.',
     kind: 'Team project',
-    role: 'Co-developer (team of three)',
+    role: 'Co-developer (with a partner)',
     stack: [
       'SvelteKit',
       'Svelte 5',
