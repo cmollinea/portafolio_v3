@@ -23,7 +23,7 @@ const facts = [
 
       <div class='lg:col-span-8' data-reveal>
         <article
-          class='about-copy max-w-[40rem] text-[17px] leading-relaxed text-muted'
+          class='about-copy max-w-[66ch] text-[15px] leading-[1.8] text-muted'
           set:html={content.en.aboutMe.description}
         />
 
@@ -31,7 +31,7 @@ const facts = [
           {
             facts.map((fact) => (
               <div class='grid grid-cols-1 gap-x-6 gap-y-0.5 border-t border-border py-2.5 last:border-b sm:grid-cols-[13rem_minmax(0,1fr)]'>
-                <dt class='text-[11px] uppercase tracking-[0.1em] text-muted'>
+                <dt class='text-[11px] uppercase tracking-[0.06em] text-muted'>
                   {fact.label}
                 </dt>
                 <dd>{fact.value}</dd>

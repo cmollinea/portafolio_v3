@@ -25,7 +25,7 @@ const { title } = Astro.props;
     <link rel='preconnect' href='https://fonts.googleapis.com' />
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin />
     <link
-      href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap'
+      href='https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400..700&display=swap'
       rel='stylesheet'
     />
 
@@ -105,6 +105,7 @@ const { title } = Astro.props;
     --primary-ink: #3f6212;
     --on-primary: #0e0e10;
     --live: #4d7c0f;
+    --danger: #b42318;
     --dot-color: transparent;
     color-scheme: light;
   }
@@ -121,19 +122,24 @@ const { title } = Astro.props;
     --primary-ink: #bef264;
     --on-primary: #0e0e10;
     --live: #bef264;
+    --danger: #ff8a7a;
     color-scheme: dark;
   }
 
   html {
-    font-family: Geist, ui-sans-serif, system-ui, sans-serif;
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-ligatures: none;
+    letter-spacing: -0.015em;
     background-color: var(--background);
     color: var(--foreground);
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4.5rem;
   }
 
   body {
-    font-size: 1rem;
-    line-height: 1.6;
+    /* A mono face runs wide: a slightly smaller size and more leading keep
+       paragraphs comfortable. */
+    font-size: 0.875rem;
+    line-height: 1.75;
     overflow-x: clip;
   }
 
@@ -145,7 +151,6 @@ const { title } = Astro.props;
   :focus-visible {
     outline: 2px solid var(--primary-ink);
     outline-offset: 3px;
-    border-radius: 4px;
   }
 
   @layer base {
@@ -154,8 +159,7 @@ const { title } = Astro.props;
       @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
     }
     .display {
-      font-family: 'Bricolage Grotesque', Geist, ui-sans-serif, system-ui,
-        sans-serif;
+      font-family: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
       font-variation-settings: 'opsz' 96;
       letter-spacing: -0.028em;
       line-height: 1.02;
@@ -164,10 +168,10 @@ const { title } = Astro.props;
       @apply display text-[2rem] font-semibold sm:text-[2.75rem];
     }
     .section-label {
-      @apply font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-muted;
+      @apply font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted;
     }
     .btn {
-      @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors duration-200;
+      @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-[1.15rem] text-[13px] font-medium transition-colors duration-200;
     }
     .btn-primary {
       @apply btn bg-primary font-semibold text-on-primary;
@@ -256,7 +260,6 @@ const { title } = Astro.props;
     gap: 0.45rem;
     border-radius: 999px;
     padding: 0.2rem 0.6rem;
-    font-family: 'Geist Mono', ui-monospace, monospace;
     font-size: 11px;
     line-height: 1.4;
     white-space: nowrap;
@@ -290,6 +293,38 @@ const { title } = Astro.props;
   .dark .marker {
     background: none;
     color: var(--primary-ink);
+  }
+
+  /* Message dialog. */
+  .message-overlay {
+    background: color-mix(in srgb, var(--background) 72%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+  }
+  .message-dialog {
+    box-shadow: 0 32px 64px -32px rgba(0, 0, 0, 0.45);
+  }
+  .field-label {
+    display: block;
+    margin-bottom: 0.4rem;
+    font-size: 12px;
+    font-weight: 500;
+  }
+  .field-error {
+    margin-top: 0.4rem;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--danger);
+  }
+  .form-alert {
+    border: 1px dashed var(--danger);
+    border-radius: 0.75rem;
+    padding: 0.8rem 0.95rem;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .form-alert > p:first-child {
+    color: var(--danger);
   }
 
   .skip-link {

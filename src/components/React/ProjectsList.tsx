@@ -41,7 +41,7 @@ export function ProjectsList() {
             >
               <span className='min-w-0 flex-1'>
                 <span className='flex flex-wrap items-center gap-x-3 gap-y-1'>
-                  <span className='text-[15px] font-medium text-foreground transition-colors duration-200 group-hover:text-primary-ink'>
+                  <span className='text-sm font-medium text-foreground transition-colors duration-200 group-hover:text-primary-ink'>
                     {project.title}
                   </span>
                   <span
@@ -145,7 +145,7 @@ export function ProjectsList() {
                       </div>
                     </div>
 
-                    <p className='flex-1 text-[15px] leading-relaxed text-muted'>
+                    <p className='flex-1 text-sm leading-relaxed text-muted'>
                       {info.description}
                     </p>
 

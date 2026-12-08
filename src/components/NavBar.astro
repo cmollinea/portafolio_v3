@@ -1,5 +1,6 @@
 ---
 import { ThemeButton } from './React/ThemeButton';
+import { whatsapp, whatsappGlyphPath } from '../constants/contact';
 
 const links = [
   { href: '#experience', label: 'Experience' },
@@ -9,38 +10,382 @@ const links = [
 ];
 ---
 
-<header
-  class='col-span-full sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md'
->
-  <div class='shell flex h-16 items-center justify-between gap-4'>
-    <a href='/' class='flex items-center gap-3' aria-label='cympledev, home'>
+<header class='site-header col-span-full' data-site-header>
+  <div class='shell header-bar'>
+    <a href='/' class='brand' aria-label='cympledev, home'>
       <img
         src='/avatar.jpg'
         alt=''
-        width='32'
-        height='32'
-        class='h-8 w-8 rounded-full object-cover'
+        width='28'
+        height='28'
+        class='h-7 w-7 rounded-full object-cover'
       />
-      <span class='font-display text-[17px] font-semibold tracking-tight'>
-        cympledev
-      </span>
+      <span class='brand-name'>cympledev</span>
+      <span class='brand-mark' aria-hidden='true'></span>
     </a>
 
-    <div class='flex items-center gap-1 sm:gap-2'>
-      <nav aria-label='Sections' class='hidden items-center md:flex'>
-        {
-          links.map((link) => (
-            <a
-              href={link.href}
-              class='rounded-full px-3.5 py-2 text-sm text-muted transition-colors duration-200 hover:text-foreground'
-            >
-              {link.label}
-            </a>
-          ))
-        }
-      </nav>
-      <a href='#social' class='px-3 py-2 text-sm text-muted md:hidden'>Contact</a>
+    <nav aria-label='Sections' class='desktop-nav'>
+      {
+        links.map((link) => (
+          <a href={link.href} class='nav-link' data-nav-link>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class='flex items-center gap-1.5'>
+      <a href='#social' class='header-cta hidden sm:inline-flex'>
+        Get in touch
+      </a>
       <ThemeButton client:load />
+      <button
+        type='button'
+        class='menu-button md:hidden'
+        aria-expanded='false'
+        aria-controls='mobile-menu'
+        data-menu-button
+      >
+        <span class='sr-only' data-menu-label>Open menu</span>
+        <span class='menu-icon' aria-hidden='true'></span>
+      </button>
     </div>
   </div>
+
+  <div class='header-rule' aria-hidden='true'><span></span></div>
+
+  <div id='mobile-menu' class='mobile-menu md:hidden' hidden data-menu>
+    <nav aria-label='Sections' class='shell pb-6 pt-2'>
+      <ul>
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href} class='menu-link' data-nav-link>
+                <span>{link.label}</span>
+                <span aria-hidden='true' class='text-muted'>→</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <div class='mt-6 flex flex-col gap-2.5'>
+        <a href='#social' class='btn-primary w-full' data-menu-close>
+          Get in touch
+        </a>
+        <a
+          href={whatsapp.href}
+          target='_blank'
+          rel='noopener noreferrer'
+          class='btn-quiet w-full'
+        >
+          <svg
+            aria-hidden='true'
+            width='16'
+            height='16'
+            viewBox='0 0 24 24'
+            fill='currentColor'><path d={whatsappGlyphPath}></path></svg
+          >
+          WhatsApp {whatsapp.display}
+        </a>
+      </div>
+    </nav>
+  </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+
+  if (header) {
+    // Compact bar once the page has moved.
+    const onScroll = () => {
+      header.toggleAttribute('data-scrolled', window.scrollY > 24);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Mark the link of the section that is under the middle of the screen.
+    const navLinks = [
+      ...header.querySelectorAll<HTMLAnchorElement>('[data-nav-link]')
+    ];
+    const ids = [
+      ...new Set(navLinks.map((link) => link.getAttribute('href')!.slice(1)))
+    ];
+    const setCurrent = (id: string | null) => {
+      navLinks.forEach((link) => {
+        if (link.getAttribute('href') === `#${id}`) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      const visible = new Set<string>();
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) visible.add(entry.target.id);
+            else visible.delete(entry.target.id);
+          });
+          // Sections can overlap the line for a moment; the later one wins.
+          const current = ids.filter((id) => visible.has(id)).pop() ?? null;
+          setCurrent(current);
+        },
+        { rootMargin: '-45% 0px -55% 0px' }
+      );
+      ids.forEach((id) => {
+        const section = document.getElementById(id);
+        if (section) observer.observe(section);
+      });
+    }
+
+    // Mobile menu: a plain disclosure. Focus is never trapped.
+    const button = header.querySelector<HTMLButtonElement>('[data-menu-button]');
+    const menu = header.querySelector<HTMLElement>('[data-menu]');
+    const label = header.querySelector<HTMLElement>('[data-menu-label]');
+
+    if (button && menu) {
+      const setOpen = (open: boolean) => {
+        menu.hidden = !open;
+        button.setAttribute('aria-expanded', String(open));
+        header.toggleAttribute('data-menu-open', open);
+        if (label) label.textContent = open ? 'Close menu' : 'Open menu';
+      };
+
+      button.addEventListener('click', () => setOpen(menu.hidden));
+
+      menu.addEventListener('click', (event) => {
+        if ((event.target as HTMLElement).closest('a')) setOpen(false);
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || menu.hidden) return;
+        setOpen(false);
+        button.focus();
+      });
+
+      // The menu only exists below the desktop breakpoint.
+      window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+        if (e.matches) setOpen(false);
+      });
+    }
+  }
+</script>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: color-mix(in srgb, var(--background) 78%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(14px);
+    backdrop-filter: saturate(1.4) blur(14px);
+  }
+  .site-header[data-menu-open] {
+    background: var(--background);
+  }
+
+  .header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 4.5rem;
+    transition: height 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .site-header[data-scrolled] .header-bar {
+    height: 3.5rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .brand-name {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  /* A static block, the same shape as a text cursor. */
+  .brand-mark {
+    width: 8px;
+    height: 16px;
+    margin-left: -0.35rem;
+    border-radius: 1.5px;
+    background: var(--primary);
+  }
+
+  .desktop-nav {
+    display: none;
+    align-self: stretch;
+  }
+  @media (min-width: 768px) {
+    .desktop-nav {
+      display: flex;
+    }
+  }
+  .nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    padding: 0 0.9rem;
+    font-size: 13px;
+    color: var(--muted);
+    transition: color 0.2s ease;
+  }
+  .nav-link:hover,
+  .nav-link[aria-current] {
+    color: var(--foreground);
+  }
+  /* The indicator sits on the header's bottom rule. */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0.9rem;
+    right: 0.9rem;
+    bottom: 0;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .nav-link:hover::after {
+    background: var(--line);
+    transform: scaleX(1);
+  }
+  .nav-link[aria-current]::after {
+    background: var(--primary);
+    transform: scaleX(1);
+  }
+
+  .header-cta {
+    align-items: center;
+    height: 2.25rem;
+    padding: 0 0.9rem;
+    border-radius: 999px;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px rgba(14, 14, 16, 0.14);
+    transition: filter 0.2s ease;
+  }
+  .header-cta:hover {
+    filter: brightness(0.94);
+  }
+
+  .menu-button {
+    display: inline-flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    color: var(--foreground);
+  }
+  @media (min-width: 768px) {
+    .menu-button {
+      display: none;
+    }
+  }
+  .menu-icon,
+  .menu-icon::before {
+    display: block;
+    width: 18px;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.2s ease;
+  }
+  .menu-icon {
+    transform: translateY(-3px);
+  }
+  .menu-icon::before {
+    content: '';
+    transform: translateY(6px);
+  }
+  .site-header[data-menu-open] .menu-icon {
+    transform: rotate(45deg);
+  }
+  .site-header[data-menu-open] .menu-icon::before {
+    transform: rotate(-90deg);
+  }
+
+  /* Dashed bottom rule, with a plus where it crosses the page guides. */
+  .header-rule {
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 1px;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--line) 0 4px,
+      transparent 4px 8px
+    );
+  }
+  .header-rule > span {
+    display: none;
+  }
+  @media (min-width: 1280px) {
+    .header-rule > span {
+      display: block;
+      position: absolute;
+      left: 50%;
+      width: 72rem;
+      height: 1px;
+      transform: translateX(-50%);
+    }
+    .header-rule > span::before,
+    .header-rule > span::after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      width: 11px;
+      height: 11px;
+      background:
+        linear-gradient(var(--foreground), var(--foreground)) center / 11px 1px
+          no-repeat,
+        linear-gradient(var(--foreground), var(--foreground)) center / 1px 11px
+          no-repeat;
+    }
+    .header-rule > span::before {
+      left: -5px;
+    }
+    .header-rule > span::after {
+      right: -5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .header-bar,
+    .nav-link,
+    .nav-link::after,
+    .menu-icon,
+    .menu-icon::before {
+      transition: none;
+    }
+  }
+
+  .mobile-menu {
+    position: absolute;
+    inset-inline: 0;
+    top: 100%;
+    max-height: calc(100dvh - 3.5rem);
+    overflow-y: auto;
+    background: var(--background);
+    border-bottom: 1px dashed var(--line);
+  }
+  .menu-link {
+    display: flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+  }
+  .menu-link[aria-current] {
+    color: var(--primary-ink);
+  }
+</style>

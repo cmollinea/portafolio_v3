@@ -3,6 +3,7 @@ import SocialLinks from './React/SocialLinks';
 import Form from './React/Form';
 import content from '../constants/content.json';
 import Rule from './Rule.astro';
+import { whatsapp, whatsappGlyphPath } from '../constants/contact';
 ---
 
 <section id='social' class='col-span-full'>
@@ -18,7 +19,26 @@ import Rule from './Rule.astro';
           {content.en.contact.heading}
         </p>
         <div class='mt-8'>
-          <Form client:load />
+          <Form client:load>
+            <a
+              href={whatsapp.href}
+              target='_blank'
+              rel='noopener noreferrer'
+              class='btn-quiet'
+            >
+              <svg
+                aria-hidden='true'
+                width='16'
+                height='16'
+                viewBox='0 0 24 24'
+                fill='currentColor'><path d={whatsappGlyphPath}></path></svg
+              >
+              Contact me on WhatsApp
+            </a>
+          </Form>
+          <p class='mt-4 text-xs text-muted'>
+            The form goes to my email. WhatsApp: {whatsapp.display}
+          </p>
         </div>
       </div>
 

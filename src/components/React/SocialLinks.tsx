@@ -1,4 +1,16 @@
+import { whatsapp, whatsappGlyphPath } from '../../constants/contact';
+
 const social = [
+  {
+    name: 'WhatsApp',
+    username: whatsapp.display,
+    link: whatsapp.href,
+    icon: (
+      <svg aria-hidden='true' xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='currentColor'>
+        <path d={whatsappGlyphPath} />
+      </svg>
+    )
+  },
   {
     name: 'GitHub',
     username: '@cmollinea',
@@ -78,7 +90,7 @@ function SocialLinks() {
               <span className='shrink-0 text-muted transition-colors duration-200 group-hover:text-primary-ink'>
                 {icon}
               </span>
-              <span className='text-[15px] font-medium'>{name}</span>
+              <span className='text-sm font-medium'>{name}</span>
             </span>
             <span className='flex min-w-0 items-center gap-2 font-mono text-xs text-muted transition-colors duration-200 group-hover:text-primary-ink'>
               <span className='truncate'>{username}</span>
