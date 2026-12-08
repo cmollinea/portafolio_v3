@@ -7,6 +7,16 @@ import jvcMotors from '../assets/images/projects/jvcmotors.webp';
 import endonde from '../assets/images/projects/endonde.webp';
 import overseer from '../assets/images/projects/overseer.webp';
 import rachel from '../assets/images/projects/rachel-velazquez.webp';
+import cubautomotiveOnix from '../assets/images/logos/cubautomotive-onix.svg';
+import cubautomotiveMarfil from '../assets/images/logos/cubautomotive-marfil.svg';
+import boxyMark from '../assets/images/logos/boxy.webp';
+import kataroguMark from '../assets/images/logos/katarogu.webp';
+import endondeColor from '../assets/images/logos/endonde-color.svg';
+import endondeWhite from '../assets/images/logos/endonde-white.svg';
+import jvcBlack from '../assets/images/logos/jvc-black.webp';
+import jvcWhite from '../assets/images/logos/jvc-white.webp';
+import overseerMark from '../assets/images/logos/overseer.svg';
+import rachelMark from '../assets/images/logos/rachel.webp';
 import kilahUi from '../assets/images/projects/kilahui.webp';
 
 export type ProjectKind =
@@ -25,6 +35,15 @@ export type ProjectLink = {
   label: string;
 };
 
+export type ProjectLogo = {
+  /** Shown on the light theme, and on both when there is no dark variant. */
+  light: ImageMetadata;
+  /** Shown on the dark theme instead of `light`. */
+  dark?: ImageMetadata;
+  /** The file already is a filled tile, so it needs no box around it. */
+  tile?: boolean;
+};
+
 export type Project = {
   slug: string;
   name: string;
@@ -38,6 +57,10 @@ export type Project = {
   year?: number;
   /** Omit when there is nothing public to open. */
   link?: ProjectLink;
+  /** The project's own mark. Omit to show `monogram` on a neutral tile. */
+  logo?: ProjectLogo;
+  /** One or two letters used when there is no confirmed mark. */
+  monogram?: string;
   /** Omit to render a typographic plate instead of a picture. */
   image?: ImageMetadata;
   imageAlt?: string;
@@ -49,6 +72,7 @@ export type Project = {
 export const featuredProjects: Project[] = [
   {
     slug: 'cubautomotive',
+    logo: { light: cubautomotiveOnix, dark: cubautomotiveMarfil, tile: true },
     name: 'Cubautomotive',
     summary:
       'Vehicle classifieds for Cuba: cars, motorcycles, tricycles and trucks. Buyers search by type, make, province and price, see how each price rates against similar listings, and contact the seller directly.',
@@ -63,6 +87,7 @@ export const featuredProjects: Project[] = [
   },
   {
     slug: 'boxy',
+    logo: { light: boxyMark },
     name: 'Boxy',
     summary:
       'Offline-first point of sale and stock control for small merchants, built as a desktop app. It can also serve a web app on the local network for staff and customers. Ships as .deb and .exe installers.',
@@ -84,6 +109,7 @@ export const featuredProjects: Project[] = [
   },
   {
     slug: 'katarogu',
+    logo: { light: kataroguMark },
     name: 'Katarogu',
     summary:
       'Turns a Google Sheets spreadsheet into a shareable catalog or restaurant menu for small businesses.',
@@ -96,6 +122,7 @@ export const featuredProjects: Project[] = [
   },
   {
     slug: 'ristobay',
+    monogram: 'RB',
     name: 'RistoBay',
     summary:
       'Restaurant reservations platform with two sides. Operators manage zones, tables, service schedules and reservations; guests book a table step by step (date and time, zone, occasion, details) and can cancel. Organizations can invite members.',
@@ -119,6 +146,7 @@ export const featuredProjects: Project[] = [
   },
   {
     slug: 'ar-caribbean-express',
+    monogram: 'AR',
     name: 'AR Caribbean Express',
     summary:
       'Storefront and admin panel for a wholesale food catalog serving Cuba, the US and the Caribbean. Customers close their orders through WhatsApp; there is no in-app payment.',
@@ -136,6 +164,7 @@ export const featuredProjects: Project[] = [
   },
   {
     slug: 'jvc-motors',
+    logo: { light: jvcBlack, dark: jvcWhite },
     name: 'JVC Motors',
     summary:
       'Bilingual (English and Spanish) used-car dealership site with an inventory admin, for a dealer in Miami.',
@@ -156,18 +185,21 @@ export const featuredProjects: Project[] = [
   },
   {
     slug: 'endonde',
+    logo: { light: endondeColor, dark: endondeWhite },
     name: 'endonde',
     summary:
       'A map to find useful nearby places in Cuba, with admin tools to keep the data current.',
     kind: 'Own product',
     stack: ['Next.js', 'MapLibre GL', 'Prisma', 'better-auth', 'Tailwind'],
-    status: 'In development',
+    status: 'Live',
+    link: { href: 'https://endonde.vercel.app', label: 'endonde.vercel.app' },
     image: endonde,
     imageAlt:
       'endonde brand card with its map-pin logo and an outline of Cuba'
   },
   {
     slug: 'overseer',
+    logo: { light: overseerMark, tile: true },
     name: 'Overseer',
     summary:
       'A local web app to watch and drive the terminals on your machine from a browser. Built for following AI agents running in tmux.',
@@ -184,6 +216,7 @@ export const featuredProjects: Project[] = [
 export const secondaryProjects: Project[] = [
   {
     slug: 'kilahui',
+    monogram: 'KU',
     name: 'KilahUI',
     summary:
       'Open-source collection of pre-built HTML elements styled with Tailwind.',
@@ -199,6 +232,7 @@ export const secondaryProjects: Project[] = [
   },
   {
     slug: 'rachel-velazquez',
+    logo: { light: rachelMark },
     name: 'Rachel Velázquez',
     summary:
       'Bilingual portfolio site with a small CMS for a marketing professional.',
@@ -211,7 +245,9 @@ export const secondaryProjects: Project[] = [
   }
 ];
 
-/** Products with a public address, linked from the hero. */
-export const nowShipping = featuredProjects.filter(
-  (project) => project.status === 'Live' && project.link
-);
+/** The four products linked from the hero, in this order. */
+const nowShippingSlugs = ['cubautomotive', 'boxy', 'katarogu', 'endonde'];
+
+export const nowShipping = nowShippingSlugs
+  .map((slug) => featuredProjects.find((project) => project.slug === slug))
+  .filter((project): project is Project => Boolean(project?.link));

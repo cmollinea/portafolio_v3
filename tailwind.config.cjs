@@ -7,6 +7,9 @@ module.exports = {
       colors: {
         background: 'var(--background)',
         primary: 'var(--primary)',
+        'primary-ink': 'var(--primary-ink)',
+        'on-primary': 'var(--on-primary)',
+        line: 'var(--line)',
         foreground: 'var(--foreground)',
         card: 'var(--card)',
         border: 'var(--border)',

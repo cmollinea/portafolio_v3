@@ -6,14 +6,17 @@ import { myProjects } from '../constants';
 import { ProjectsList } from './React/ProjectsList';
 import ProjectPlate from './ProjectPlate.astro';
 import ProjectFacts from './ProjectFacts.astro';
+import ProjectMark from './ProjectMark.astro';
+import Rule from './Rule.astro';
 
 const liveCount = featuredProjects.filter((p) => p.status === 'Live').length;
 ---
 
 <section id='work' class='col-span-full'>
   <div class='shell'>
+    <Rule />
     <header
-      class='flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pb-8 sm:pb-10'
+      class='flex flex-wrap items-end justify-between gap-x-8 gap-y-3 pb-8 pt-12 sm:pb-10 sm:pt-16'
     >
       <h2 class='section-title'>{content.en.myWork.heading}</h2>
       <p class='section-label pb-1.5'>
@@ -32,12 +35,13 @@ const liveCount = featuredProjects.filter((p) => p.status === 'Live').length;
       ))
     }
 
-    <div class='border-t border-border pt-12 sm:pt-16'>
+    <div class='border-t border-dashed border-line pt-12 sm:pt-16'>
       <h3 class='section-label'>Also</h3>
       <div class='mt-6 grid grid-cols-1 gap-x-10 gap-y-12 md:grid-cols-2'>
         {
           secondaryProjects.map((project) => (
             <article data-reveal class='small-plate'>
+              <div class='rounded-2xl border border-dashed border-line p-1.5 sm:p-2'>
               <div class='overflow-hidden rounded-xl border border-border bg-card'>
                 {project.image && (
                   <Image
@@ -47,8 +51,10 @@ const liveCount = featuredProjects.filter((p) => p.status === 'Live').length;
                   />
                 )}
               </div>
-              <h4 class='display mt-6 text-[1.75rem] font-semibold'>
-                {project.name}
+              </div>
+              <h4 class='display mt-6 flex items-center gap-3 text-[1.75rem] font-semibold'>
+                <ProjectMark project={project} />
+                <span class='min-w-0'>{project.name}</span>
               </h4>
               <p class='mb-5 mt-2 max-w-[30rem] text-muted'>{project.summary}</p>
               <ProjectFacts project={project} />
@@ -58,7 +64,7 @@ const liveCount = featuredProjects.filter((p) => p.status === 'Live').length;
       </div>
     </div>
 
-    <div class='mt-16 border-t border-border pt-12 sm:mt-20 sm:pt-16'>
+    <div class='mt-16 border-t border-dashed border-line pt-12 sm:mt-20 sm:pt-16'>
       <div class='grid grid-cols-1 gap-x-14 gap-y-6 lg:grid-cols-12'>
         <div class='lg:col-span-4'>
           <h3 class='display text-[1.75rem] font-semibold'>Earlier work</h3>

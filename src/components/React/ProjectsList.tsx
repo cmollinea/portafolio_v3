@@ -41,7 +41,7 @@ export function ProjectsList() {
             >
               <span className='min-w-0 flex-1'>
                 <span className='flex flex-wrap items-center gap-x-3 gap-y-1'>
-                  <span className='text-[15px] font-medium text-foreground transition-colors duration-200 group-hover:text-primary'>
+                  <span className='text-[15px] font-medium text-foreground transition-colors duration-200 group-hover:text-primary-ink'>
                     {project.title}
                   </span>
                   <span
@@ -65,7 +65,7 @@ export function ProjectsList() {
 
               <span
                 aria-hidden='true'
-                className='shrink-0 select-none font-mono text-xs text-muted transition-colors duration-200 group-hover:text-primary'
+                className='shrink-0 select-none font-mono text-xs text-muted transition-colors duration-200 group-hover:text-primary-ink'
               >
                 Details +
               </span>
@@ -119,10 +119,10 @@ export function ProjectsList() {
                         href={info.live}
                         rel='noopener nofollow'
                         target='_blank'
-                        className='group/link flex w-fit items-center gap-1.5 pr-8 font-display text-2xl font-semibold tracking-tight text-foreground transition-colors duration-200 hover:text-primary'
+                        className='group/link flex w-fit items-center gap-1.5 pr-8 font-display text-2xl font-semibold tracking-tight text-foreground transition-colors duration-200 hover:text-primary-ink'
                       >
                         {info.title}
-                        <span aria-hidden='true' className='text-sm text-muted group-hover/link:text-primary'>
+                        <span aria-hidden='true' className='text-sm text-muted group-hover/link:text-primary-ink'>
                           ↗
                         </span>
                       </a>
@@ -153,7 +153,7 @@ export function ProjectsList() {
                       href={info.github}
                       target='_blank'
                       rel='noopener noreferrer'
-                      className='inline-flex w-fit items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline'
+                      className='inline-flex w-fit items-center gap-2 text-sm font-medium text-primary-ink underline-offset-4 hover:underline'
                     >
                       <svg
                         aria-hidden='true'

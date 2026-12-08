@@ -98,8 +98,13 @@ const { title } = Astro.props;
     --muted: #5d5e66;
     --border: rgba(14, 14, 16, 0.12);
     --tint: rgba(14, 14, 16, 0.045);
-    --primary: #2b3fe0;
-    --live: #0f8a4f;
+    --line: rgba(14, 14, 16, 0.24);
+    /* Lime is a fill on light surfaces; --primary-ink is the only lime that
+       is dark enough to be read as text there. */
+    --primary: #a3e635;
+    --primary-ink: #3f6212;
+    --on-primary: #0e0e10;
+    --live: #4d7c0f;
     --dot-color: transparent;
     color-scheme: light;
   }
@@ -111,8 +116,11 @@ const { title } = Astro.props;
     --muted: #9c9ca6;
     --border: rgba(237, 237, 234, 0.13);
     --tint: rgba(237, 237, 234, 0.06);
-    --primary: #8c9bff;
-    --live: #4fd08a;
+    --line: rgba(237, 237, 234, 0.24);
+    --primary: #bef264;
+    --primary-ink: #bef264;
+    --on-primary: #0e0e10;
+    --live: #bef264;
     color-scheme: dark;
   }
 
@@ -131,11 +139,11 @@ const { title } = Astro.props;
 
   ::selection {
     background: var(--primary);
-    color: var(--background);
+    color: var(--on-primary);
   }
 
   :focus-visible {
-    outline: 2px solid var(--primary);
+    outline: 2px solid var(--primary-ink);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -162,7 +170,11 @@ const { title } = Astro.props;
       @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full px-5 text-[15px] font-medium transition-colors duration-200;
     }
     .btn-primary {
-      @apply btn bg-foreground text-background hover:bg-primary;
+      @apply btn bg-primary font-semibold text-on-primary;
+      box-shadow: inset 0 0 0 1px rgba(14, 14, 16, 0.14);
+    }
+    .btn-primary:hover {
+      filter: brightness(0.94);
     }
     .btn-quiet {
       @apply btn border border-border text-foreground hover:border-foreground;
@@ -171,6 +183,113 @@ const { title } = Astro.props;
     .bento-container {
       @apply rounded-2xl border border-border bg-card p-6 md:p-8;
     }
+  }
+
+  /* Drawing grid: two dashed guides at the edges of the content column. */
+  .page {
+    position: relative;
+  }
+  .guides {
+    display: none;
+    position: absolute;
+    inset-block: 0;
+    left: 50%;
+    width: 72rem;
+    transform: translateX(-50%);
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(
+          180deg,
+          var(--line) 0 4px,
+          transparent 4px 8px
+        )
+        left / 1px 100% no-repeat,
+      repeating-linear-gradient(
+          180deg,
+          var(--line) 0 4px,
+          transparent 4px 8px
+        )
+        right / 1px 100% no-repeat;
+  }
+  .rule {
+    position: relative;
+    height: 1px;
+    background: repeating-linear-gradient(
+      90deg,
+      var(--line) 0 4px,
+      transparent 4px 8px
+    );
+  }
+  @media (min-width: 1280px) {
+    .guides {
+      display: block;
+    }
+    /* Reach the guides, and mark the crossing with a small plus. */
+    .rule {
+      margin-inline: -2rem;
+    }
+    .rule::before,
+    .rule::after {
+      content: '';
+      position: absolute;
+      top: -5px;
+      width: 11px;
+      height: 11px;
+      background:
+        linear-gradient(var(--foreground), var(--foreground)) center / 11px 1px
+          no-repeat,
+        linear-gradient(var(--foreground), var(--foreground)) center / 1px 11px
+          no-repeat;
+    }
+    .rule::before {
+      left: -5px;
+    }
+    .rule::after {
+      right: -5px;
+    }
+  }
+
+  /* Small labels: lime fill when something is live, dashed outline otherwise. */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border-radius: 999px;
+    padding: 0.2rem 0.6rem;
+    font-family: 'Geist Mono', ui-monospace, monospace;
+    font-size: 11px;
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .tag-live {
+    background: var(--primary);
+    color: var(--on-primary);
+  }
+  .tag-live::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 999px;
+    background: currentColor;
+  }
+  .tag-dashed {
+    border: 1px dashed var(--line);
+    color: var(--muted);
+  }
+
+  /* Highlighter stroke under a phrase; plain lime text on dark surfaces. */
+  .marker {
+    color: var(--foreground);
+    background: linear-gradient(
+      transparent 58%,
+      var(--primary) 58%,
+      var(--primary) 94%,
+      transparent 94%
+    );
+  }
+  .dark .marker {
+    background: none;
+    color: var(--primary-ink);
   }
 
   .skip-link {

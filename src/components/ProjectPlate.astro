@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import type { Project } from '../constants/projects';
 import ProjectFacts from './ProjectFacts.astro';
+import ProjectMark from './ProjectMark.astro';
 
 interface Props {
   project: Project;
@@ -27,15 +28,16 @@ const frameProps = project.link
 
 <article
   data-reveal
-  class='plate grid grid-cols-1 gap-x-14 gap-y-7 border-t border-border py-12 sm:py-16 lg:grid-cols-12 lg:items-center'
+  class='plate grid grid-cols-1 gap-x-14 gap-y-7 border-t border-dashed border-line py-12 sm:py-16 lg:grid-cols-12 lg:items-center'
 >
   <Frame
     {...frameProps}
     class:list={[
-      'plate-frame block overflow-hidden rounded-xl border border-border bg-card lg:col-span-7',
+      'plate-frame block rounded-2xl border border-dashed border-line p-1.5 sm:p-2 lg:col-span-7',
       flip && 'lg:order-2'
     ]}
   >
+    <span class='plate-inner block overflow-hidden rounded-xl border border-border bg-card'>
     {
       project.image ? (
         <Image
@@ -66,6 +68,7 @@ const frameProps = project.link
         </div>
       )
     }
+    </span>
   </Frame>
 
   <div class='lg:col-span-5'>
@@ -73,8 +76,11 @@ const frameProps = project.link
       <span class='text-foreground'>{number}</span>
       <span aria-hidden='true'> / </span>{project.kind}
     </p>
-    <h3 class='display mt-4 text-[2.25rem] font-semibold sm:text-[2.75rem]'>
-      {project.name}
+    <h3
+      class='display mt-4 flex items-center gap-3.5 text-[2.25rem] font-semibold sm:text-[2.75rem]'
+    >
+      <ProjectMark project={project} size='md' />
+      <span class='min-w-0'>{project.name}</span>
     </h3>
     <p class='mt-4 max-w-[30rem] leading-relaxed text-muted'>
       {project.summary}
@@ -87,16 +93,13 @@ const frameProps = project.link
 
 <style>
   .plate-frame {
-    transition:
-      border-color 0.3s ease,
-      box-shadow 0.4s ease;
+    transition: border-color 0.3s ease;
   }
   .plate-frame :global(.plate-image) {
     transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .plate:hover .plate-frame {
-    border-color: color-mix(in srgb, var(--foreground) 32%, transparent);
-    box-shadow: 0 24px 48px -28px rgba(0, 0, 0, 0.35);
+    border-color: var(--foreground);
   }
   .plate:hover .plate-frame :global(.plate-image) {
     transform: scale(1.02);

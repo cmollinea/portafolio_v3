@@ -63,12 +63,12 @@ function SocialLinks() {
             className='group flex min-h-[56px] items-center justify-between gap-4 py-3'
           >
             <span className='flex min-w-0 items-center gap-3.5'>
-              <span className='shrink-0 text-muted transition-colors duration-200 group-hover:text-primary'>
+              <span className='shrink-0 text-muted transition-colors duration-200 group-hover:text-primary-ink'>
                 {icon}
               </span>
               <span className='text-[15px] font-medium'>{name}</span>
             </span>
-            <span className='flex min-w-0 items-center gap-2 font-mono text-xs text-muted transition-colors duration-200 group-hover:text-primary'>
+            <span className='flex min-w-0 items-center gap-2 font-mono text-xs text-muted transition-colors duration-200 group-hover:text-primary-ink'>
               <span className='truncate'>{username}</span>
               <span aria-hidden='true'>↗</span>
             </span>

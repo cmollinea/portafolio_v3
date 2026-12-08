@@ -80,7 +80,7 @@ function Form() {
                   {/* Header */}
                   <div className='flex items-center justify-between px-5 py-4 border-b border-border'>
                     <div className='flex items-center gap-3'>
-                      <div className='h-8 w-8 rounded-full bg-tint flex items-center justify-center text-primary'>
+                      <div className='h-8 w-8 rounded-full bg-tint flex items-center justify-center text-primary-ink'>
                         <svg
                           xmlns='http://www.w3.org/2000/svg'
                           width='15'
@@ -127,7 +127,7 @@ function Form() {
                         placeholder="Hey Carlos, let's talk about..."
                         maxLength={1000}
                         onChange={(e) => setCharCount(e.target.value.length)}
-                        className='outline-none focus:ring-1 focus:ring-primary/40 border border-border focus:border-primary/40 bg-tint w-full px-4 py-3 transition-all duration-150 rounded-xl text-sm text-foreground placeholder:text-muted resize-none'
+                        className='outline-none border border-border focus:border-primary-ink bg-tint w-full px-4 py-3 transition-all duration-150 rounded-xl text-sm text-foreground placeholder:text-muted resize-none'
                       />
                       <span className='absolute bottom-3 right-3 text-[10px] font-mono text-muted'>
                         {charCount}/1000
@@ -150,7 +150,7 @@ function Form() {
                         <button
                           type='submit'
                           disabled={isSending || charCount === 0}
-                          className='inline-flex items-center gap-2 px-5 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:bg-primary transition-colors disabled:opacity-50 disabled:cursor-not-allowed'
+                          className='inline-flex items-center gap-2 px-5 py-2 rounded-full bg-primary text-on-primary text-sm font-semibold hover:brightness-95 transition disabled:opacity-50 disabled:cursor-not-allowed'
                         >
                           {isSending ? (
                             <>

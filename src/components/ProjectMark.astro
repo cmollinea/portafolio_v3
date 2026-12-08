@@ -1,0 +1,86 @@
+---
+import type { Project } from '../constants/projects';
+
+interface Props {
+  project: Project;
+  size?: 'sm' | 'md';
+}
+
+const { project, size = 'sm' } = Astro.props;
+const { logo, monogram } = project;
+---
+
+<span
+  aria-hidden='true'
+  class:list={[
+    'mark',
+    size === 'md' ? 'mark-md' : 'mark-sm',
+    logo?.tile ? 'mark-tile' : 'mark-boxed'
+  ]}
+>
+  {
+    logo ? (
+      <>
+        <img
+          src={logo.light.src}
+          width={logo.light.width}
+          height={logo.light.height}
+          alt=''
+          loading='lazy'
+          decoding='async'
+          class:list={[logo.dark && 'dark:hidden']}
+        />
+        {logo.dark && (
+          <img
+            src={logo.dark.src}
+            width={logo.dark.width}
+            height={logo.dark.height}
+            alt=''
+            loading='lazy'
+            decoding='async'
+            class='hidden dark:block'
+          />
+        )}
+      </>
+    ) : (
+      <span class='font-mono font-medium'>{monogram ?? project.name[0]}</span>
+    )
+  }
+</span>
+
+<style>
+  /* One box for every mark, so names line up whatever the logo's shape. */
+  .mark {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-radius: 8px;
+    color: var(--muted);
+  }
+  .mark-sm {
+    width: 28px;
+    height: 28px;
+    font-size: 10px;
+  }
+  .mark-md {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    font-size: 13px;
+  }
+  .mark-boxed {
+    border: 1px solid var(--border);
+    background: var(--card);
+    padding: 4px;
+  }
+  .mark-md.mark-boxed {
+    padding: 6px;
+  }
+  .mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+</style>

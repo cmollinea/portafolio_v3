@@ -1,17 +1,19 @@
 ---
 import { jobs } from '../constants/experience';
+import Rule from './Rule.astro';
 ---
 
 <section id='experience' class='col-span-full'>
   <div class='shell'>
-    <h2 class='section-title pb-8 sm:pb-10'>Experience</h2>
+    <Rule />
+    <h2 class='section-title pb-8 pt-12 sm:pb-10 sm:pt-16'>Experience</h2>
 
     <ol>
       {
         jobs.map((job) => (
           <li
             data-reveal
-            class='grid grid-cols-1 gap-x-14 gap-y-4 border-t border-border py-9 lg:grid-cols-12'
+            class='grid grid-cols-1 gap-x-14 gap-y-4 border-t border-dashed border-line py-9 lg:grid-cols-12'
           >
             <div class='lg:col-span-4'>
               <h3 class='font-display text-2xl font-semibold tracking-tight'>

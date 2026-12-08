@@ -1,6 +1,7 @@
 ---
 import content from '../constants/content.json';
 import { nowShipping } from '../constants/projects';
+import ProjectMark from './ProjectMark.astro';
 
 const hero = content.en.hero;
 
@@ -8,19 +9,20 @@ const hero = content.en.hero;
 const shortLine: Record<string, string> = {
   cubautomotive: 'Vehicle classifieds for Cuba',
   boxy: 'Offline-first point of sale',
-  katarogu: 'Catalogs and menus from Google Sheets',
-  ristobay: 'Restaurant reservations'
+  katarogu: 'Catalogs from Google Sheets',
+  endonde: 'A map of useful places in Cuba'
 };
 ---
 
 <section class='col-span-full'>
   <div class='shell pt-14 sm:pt-20 lg:pt-24'>
-    <p class='inline-flex items-center gap-2.5 font-mono text-xs text-muted'>
-      <span class='relative flex h-2 w-2'>
+    <p class='tag tag-available'>
+      <span class='relative flex h-1.5 w-1.5'>
         <span
-          class='absolute inline-flex h-full w-full animate-ping rounded-full bg-live opacity-60'
+          class='absolute inline-flex h-full w-full animate-ping rounded-full bg-on-primary opacity-50'
         ></span>
-        <span class='relative inline-flex h-2 w-2 rounded-full bg-live'></span>
+        <span class='relative inline-flex h-1.5 w-1.5 rounded-full bg-on-primary'
+        ></span>
       </span>
       Available to work
     </p>
@@ -36,7 +38,7 @@ const shortLine: Record<string, string> = {
         </h1>
 
         <p class='mt-8 max-w-[34rem] text-lg leading-relaxed text-muted sm:text-xl'>
-          <span class='text-foreground'>{hero.heading}.</span>
+          <span class='marker'>{hero.heading}.</span>
           {hero.shortDescription}
         </p>
 
@@ -63,17 +65,18 @@ const shortLine: Record<string, string> = {
                   href={project.link!.href}
                   target='_blank'
                   rel='noopener noreferrer'
-                  class='group flex items-baseline justify-between gap-4 py-4'
+                  class='group flex items-center gap-3.5 py-4'
                 >
-                  <span class='min-w-0'>
-                    <span class='font-display text-xl font-semibold tracking-tight transition-colors duration-200 group-hover:text-primary'>
+                  <ProjectMark project={project} />
+                  <span class='min-w-0 flex-1'>
+                    <span class='font-display text-xl font-semibold tracking-tight transition-colors duration-200 group-hover:text-primary-ink'>
                       {project.name}
                     </span>
                     <span class='mt-0.5 block text-sm text-muted'>
                       {shortLine[project.slug] ?? project.kind}
                     </span>
                   </span>
-                  <span class='shrink-0 font-mono text-xs text-muted transition-colors duration-200 group-hover:text-primary'>
+                  <span class='shrink-0 font-mono text-xs text-muted transition-colors duration-200 group-hover:text-primary-ink'>
                     <span class='hidden sm:inline'>{project.link!.label}</span>
                     <span aria-hidden='true'> ↗</span>
                   </span>
@@ -86,3 +89,12 @@ const shortLine: Record<string, string> = {
     </div>
   </div>
 </section>
+
+<style>
+  .tag-available {
+    background: var(--primary);
+    color: var(--on-primary);
+    padding: 0.3rem 0.75rem;
+    font-size: 12px;
+  }
+</style>

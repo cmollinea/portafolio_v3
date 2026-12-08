@@ -2,13 +2,15 @@
 import SocialLinks from './React/SocialLinks';
 import Form from './React/Form';
 import content from '../constants/content.json';
+import Rule from './Rule.astro';
 ---
 
 <section id='social' class='col-span-full'>
   <div class='shell'>
+    <Rule />
     <div
       data-reveal
-      class='grid grid-cols-1 gap-x-14 gap-y-10 rounded-2xl border border-border bg-card p-6 sm:p-10 lg:grid-cols-12 lg:p-14'
+      class='mt-12 sm:mt-16 grid grid-cols-1 gap-x-14 gap-y-10 rounded-2xl border border-border bg-card p-6 sm:p-10 lg:grid-cols-12 lg:p-14'
     >
       <div class='lg:col-span-6'>
         <h2 class='section-label'>Contact</h2>

@@ -1,5 +1,6 @@
 ---
 import content from '../constants/content.json';
+import Rule from './Rule.astro';
 
 const facts = [
   { label: 'From', value: 'Cuba' },
@@ -12,7 +13,8 @@ const facts = [
 
 <section id='about_me' class='col-span-full'>
   <div class='shell'>
-    <div class='grid grid-cols-1 gap-x-14 gap-y-8 border-t border-border pt-12 sm:pt-16 lg:grid-cols-12'>
+    <Rule />
+    <div class='grid grid-cols-1 gap-x-14 gap-y-8 pt-12 sm:pt-16 lg:grid-cols-12'>
       <h2 class='section-title lg:col-span-4'>About</h2>
 
       <div class='lg:col-span-8' data-reveal>
